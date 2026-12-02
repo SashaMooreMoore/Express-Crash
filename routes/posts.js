@@ -1,4 +1,5 @@
-const express = require('express');
+import express from "express";
+
 const router = express.Router();
 
 let posts = [
@@ -9,7 +10,7 @@ let posts = [
 
 
 //get all posts 
-app.get('/api/posts', (req, res) => {
+router.get('/', (req, res) => {
     const limit = parseInt(req.query.limit);
 
     if(!isNaN(limit) && limit > 0){
@@ -19,10 +20,12 @@ app.get('/api/posts', (req, res) => {
 })
 
 //get post
-app.get('/api/posts/:id', (req, res) => {
+router.get('/:id', (req, res) => {
     const id = parseInt(req.params.id);
     const post = posts.find(post => post.id === id);
     
     if(!post){return res.status(404).json({ msg: `A post with the id of ${id} was not found` })}
     res.status(200).json(post)
 })
+
+export default router;
